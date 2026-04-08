@@ -1,0 +1,101 @@
+/* body{
+    overflow : hidden;
+} */
+
+.home-para{
+    font-size : 20px;
+    font-weight : 600;
+}
+.nav-section{
+    width : 100%;
+    padding : 22px;
+    background-color: #e2eafc;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.home-section{
+    height : 89.5vh;
+}
+
+.home-img{
+    height : 450px;
+    width : 750px;
+    border-radius : 20px;
+}
+
+.description{
+    width : 500px;
+}
+
+.active-link{
+    font-size : 16px;
+    padding : 5px 14px;
+    text-decoration: none;
+    color : #1e293b;
+    border-bottom: 2px solid #1e293b;
+}
+
+.home-login-link, .home-register-link{
+    font-size : 16px;
+    text-decoration: none;
+    color : #1e293b;
+    padding : 5px 14px;
+    background-color: transparent;
+    border : 1.5px solid #1e293b;
+    border-radius : 20px;
+}
+
+.home-login-link:hover, .home-register-link:hover{
+    border : 1px solid #1e293b;
+    border-radius : 20px;
+    background-color: #1e293b;
+    color : white;
+}
+
+@media (max-width : 1280px){
+
+    .home-img{
+        height : 250px;
+        width : 550px;
+   }
+
+   .description{
+    margin-top : 140px;
+   }
+
+}
+
+.job-container{
+    background-color: #e2eafc;
+}
+
+.job-container span{
+    font-size : 12px;
+    font-weight : 700;
+    padding : 2px 6px;
+    background-color: #9481ff46;
+    border-radius : 2px;
+}
+
+.job-container .job-status{
+    font-size : 16px;
+    font-weight : 600;
+    border-radius : 4px;
+    padding : 10px 14px;
+}
+
+.show-applications{
+    margin-top : 20px;
+    font-size : 14px;
+    font-weight : 600;
+    color : white;
+    background-color: #1e293b;
+    padding : 6px 10px;
+    border-radius : 8px;
+}
+
+.show-applications:hover{
+    background-color: transparent;
+    color : #1e293b;
+    border : 1px solid #1e293b;
+}

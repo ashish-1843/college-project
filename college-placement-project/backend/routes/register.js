@@ -1,0 +1,54 @@
+const express = require('express');
+const Student = require('../models/Student');
+const Officer = require('../models/Officer');
+const router = express.Router();
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+
+router.post("/register", async (req, res) => {
+    const { firstName, middleName, lastName, email, phone, password, role, class: studentClass, year, backlog, cgpa, urn, clgid, department } = req.body;
+
+    if (role === "student") {
+        const studentExist = await Student.findOne({ email });
+        if (studentExist) {
+            return res.status(400).json({ message: "Student already register from this email!" });
+        }
+
+        if (firstName == '' || middleName == '' || lastName == '' || email == '' || phone == '' || password == '' ||
+            role == '' || studentClass == '' || year == '' || backlog == '' || cgpa == '' || department == '') {
+            return res.status(400).json({ message: "All field not be empty!" });
+        }
+
+        const hashedpass = await bcrypt.hash(password, 10);
+
+        const student = new Student({
+            firstName, middleName, lastName, email, phone, password: hashedpass, role, class: studentClass, year, backlog, cgpa, urn, department
+        })
+
+        await student.save();
+        return res.status(200).json({ message: "Student register successfully!" });
+    }
+
+    else if(role === 'placement officer'){
+        const officerExist = await Officer.findOne({ email });
+        if (officerExist) {
+            return res.status(400).json({ message: "Student already register from this email!" });
+        }
+
+        if (firstName == '' || middleName == '' || lastName == '' || email == '' || phone == '' || password == '' ||
+            role == '' || clgid == '' || department == '') {
+            return res.status(400).json({ message: "All field not be empty!" });
+        }
+
+        const hashedpass = await bcrypt.hash(password, 10);
+
+        const officer = new Officer({
+            firstName, middleName, lastName, email, phone, password: hashedpass, role, clgid, department
+        });
+
+        await officer.save();
+        return res.status(200).json({ message: "Officer register successfully!" });
+    }
+});
+
+module.exports = router;

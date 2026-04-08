@@ -1,0 +1,46 @@
+.edit-form{
+    padding : 30px;
+    background-color: #edf2fb;
+    border-radius : 10px;
+}
+
+form h1{
+    color : #080959;
+}
+
+label{
+    font-size : 16px;
+    font-weight : 600;
+}
+input{
+    padding : 6px 2px;
+    border : 1px solid rgba(128, 128, 128, 0.693);
+    border-radius : 4px;
+    color : rgb(77, 73, 73)
+}
+
+input:focus{
+    outline : none;
+}
+
+.email, .phone, .password{
+    width : 350px;
+}
+
+.edit-btn{
+    background-color: #080959;
+    color : white;
+    margin-top : 12px;
+    font-weight : 600;
+    width : 100px;
+    border-radius : 8px;
+    padding : 3px 12px;
+    letter-spacing: 1.2px;
+    border : 1.5px solid transparent;
+}
+
+.edit-btn:hover{
+    background-color: transparent;
+    border : 1.5px solid #080959;
+    color : #080959;
+}

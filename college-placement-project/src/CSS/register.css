@@ -1,0 +1,197 @@
+.register-div {
+    height: 640px;
+    width: 100%;
+    background-color: rgb(122, 157, 255);
+    border-radius: 10px;
+    box-shadow: 0 0 8px black;
+}
+
+.register-form {
+    height: 510px;
+    width: 60%;
+}
+
+.register-form hr {
+    height: 5px;
+    width: 40%;
+    background-color: rgba(0, 0, 0, 0.995);
+    border-radius: 10px;
+}
+
+.register-img img {
+    margin-top: 60px;
+    height: 500px;
+    border-radius: 20px;
+}
+
+.register-form label {
+    font-weight: 600;
+}
+
+.register-form h4 {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: start;
+}
+
+.register-form input {
+    margin-top: 3px;
+    padding: 4px 4px;
+    width: 100%;
+    border: 1.5px solid gray;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size : 16px;
+    letter-spacing: 1.2px;
+    background-color: #f4f4f4;
+}
+
+.register-form input[type=number]::-webkit-inner-spin-button,
+.register-form input[type=number]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.custom-file-btn {
+    background-color: #ffffff;
+    color: gray;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid gray;
+    font-weight: 500;
+}
+
+.custom-file-btn:hover {
+    background-color: #f0f0f0;
+}
+
+#file-name {
+    font-size: 14px;
+    color: #222;
+}
+
+.register-form input:focus {
+    outline: none;
+}
+
+.register-form select {
+    font-weight: 500;
+    color: gray;
+    height: 38px;
+    border: 1.5px solid gray;
+    width: 70%;
+    border-radius: 5px;
+    padding: 0 4px;
+    cursor: pointer;
+    background-color: #f4f4f4;
+}
+
+.register-form option {
+    color: black;
+}
+
+
+.register-form select:focus {
+    outline: none;
+}
+
+.register-form .email {
+    width: 340px;
+}
+
+.register-form .phone {
+    width: 340px;
+}
+
+.register-form .password{
+    width : 340px;
+}
+
+.register-form button {
+    border: 1.5px solid black;
+    padding: 8px 10px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.register-form button:hover {
+    background-color: #080959;
+    color : white;
+    border: 1.5px solid #080959;
+}
+
+.register-form p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: black;
+    font-weight: 500;
+}
+
+.register-form .login-link {
+    font-size: 16px;
+    text-decoration: none;
+    color: black;
+    font-weight: 700;
+}
+
+.register-form .login-link:hover {
+    color: rgba(0, 0, 0, 0.453);
+}
+
+.register-form select{
+  border-radius: 5px;
+  background-color: #f4f4f4;
+  border : 1.5px solid grey;
+  font-size: 16px;
+}
+
+@media (max-width : 820px) {
+
+    .register-form {
+        width: 100%;
+    }
+    .register-form label{
+        margin-top : 5px;
+    }
+
+    /* .register-form input{
+        margin-bottom : 8px;
+    } */
+
+    .register-img {
+        display: none;
+    }
+
+    .register-form .input-field {
+        display: block;
+    }
+
+    .register-div {
+        height: 950px;
+    }
+
+    .register-form .password-input {
+        display: block;
+    }
+
+    .register-form .backlog-input {
+        display: block;
+    }
+
+    .register-form .resume-input {
+        display: block;
+    }
+    .register-form .backlog-input input{
+        width : 100%;
+    }
+
+    .register-form .urn-input {
+        display: block;
+    }
+
+}

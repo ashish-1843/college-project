@@ -1,0 +1,116 @@
+import React, { useEffect, useState } from 'react'
+import '../CSS/studentUpdate.css';
+import { toast, ToastContainer } from 'react-toastify';
+import axios from 'axios';
+
+export default function OfficerUpdateForm() {
+    const [isEditing, setIsEditing] = useState(false);
+    const [updateUser, setUpdateUser] = useState({});
+
+    useEffect(() => {
+
+        const fetchStudent = async () => {
+            try {
+                const officer = JSON.parse(localStorage.getItem("placementofficer"));
+
+                const res = await axios.get(`http://localhost:5000/placement/user/${officer.id}`);
+
+                console.log(res.data);
+                setUpdateUser(res.data);
+            } catch (err) {
+                console.log(err);
+            }
+        }
+        fetchStudent();
+
+    },[])
+
+
+    const handleChange = (e) => {
+        setUpdateUser({ ...updateUser, [e.target.name]: e.target.value });
+    }
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            await axios.put(`http://localhost:5000/placement/update/${updateUser._id}`, updateUser);
+            toast.success("Update Successfully!");
+            setIsEditing(false);
+
+        }
+        catch (err) {
+            toast.error(err.response.data.message);
+        }
+    }
+
+
+    return (
+        <>
+            <ToastContainer />
+            <form className='mt-18 ml-120 shadow-lg edit-form' method="POST" autoComplete='off' onSubmit={handleSubmit} >
+                <h1>Your Profile</h1>
+                <hr></hr>
+                <div className='flex justify-between input-field'>
+                    <div className='flex column flex-column'>
+                        <label>First name</label>
+                        <input type='text' name='firstName' onChange={handleChange} value={updateUser.firstName || ""} readOnly={!isEditing} />
+                    </div>
+                    <div className='flex column flex-column'>
+                        <label>Middle name</label>
+                        <input type='text' name='middleName' onChange={handleChange} value={updateUser.middleName} readOnly={!isEditing} />
+                    </div>
+                    <div className='flex column flex-column'>
+                        <label>Last name</label>
+                        <input type='text' name='lastName' onChange={handleChange} value={updateUser.lastName} readOnly={!isEditing} />
+                    </div>
+                </div>
+
+                <div className='flex gap-10 mt-3 input-field'>
+                    <div className='flex flex-col'>
+                        <label>Enter Email</label>
+                        <input type='email' name='email' className='email' onChange={handleChange} value={updateUser.email} readOnly={!isEditing} />
+                    </div>
+
+                    <div className='flex flex-col'>
+                        <label>Phone No</label>
+                        <input type='number' min="0" name='phone' className='phone' onChange={handleChange} value={updateUser.phone} readOnly={!isEditing} />
+                    </div>
+                </div>
+
+                <div className='flex gap-10 mt-2'>
+                    <div className='flex flex-col'>
+                        <label for='role'>Role</label>
+                        <input type='text' name='role' className='phone' onChange={handleChange} value={updateUser.role} readOnly={true} />
+                    </div>
+                    
+                </div>
+
+
+                <div className='flex gap-10 mt-2'>
+                    <div className='flex flex-col'>
+                        <label for='urn'>College ID</label>
+                        <input type='text' name='urn' className='phone' onChange={handleChange} value={updateUser.clgid} readOnly={true} />
+                    </div>
+                </div>
+                {!isEditing ? (
+                    <>
+                        <button className='edit-btn' type="button" onClick={() => setIsEditing(true)}>
+                            Edit
+                        </button>
+
+                    </>
+                ) : (
+                    <>
+                        <button className='edit-btn' type="submit" >
+                            Save
+                        </button>
+
+                    </>
+                )}
+            </form>
+
+
+        </>
+    )
+}
