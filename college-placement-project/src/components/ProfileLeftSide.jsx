@@ -12,6 +12,7 @@ export default function ProfileLeftSide() {
 
   const navtoHome = () => {
     toast.success("Log out successfully")
+    // localStorage.clear("Student");
     setTimeout(() => {
       navigate('/');
     }, 1000);
@@ -67,7 +68,8 @@ export default function ProfileLeftSide() {
                   <Link to='/login/student/profile' className={location.pathname === "/login/student/profile" ? "active-link" : "menu-links"}><i class="fa-regular fa-address-card"></i> Profile</Link>
 
                   <Link to='/login/student/applied-jobs' className={location.pathname === "/login/student/applied-jobs" ? "active-link" : "menu-links"} ><i class="fa-solid fa-clipboard-check"></i> Applied Jobs</Link>
-                  {/* <Link to='/login/student/news' className={location.pathname === "/login/student/news" ? "active-link" : "menu-links"}><i class="fa-regular fa-newspaper"></i> News</Link> */}
+                  <Link to='/login/student/coding-questions' className={location.pathname === "/login/student/coding-questions" ? "active-link" : "menu-links"}><i class="fas fa-laptop-code"></i> Coding Questions</Link>
+                  <Link to='/login/student/interview-questions' className={location.pathname === "/login/student/interview-questions" ? "active-link" : "menu-links"}><i class="fas fa-circle-question"></i> Interview Questions</Link>
                 </div>
               </div>
 

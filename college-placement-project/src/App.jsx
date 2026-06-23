@@ -16,6 +16,14 @@ import OfficerUpdateForm from './components/OfficerUpdateForm';
 import NewJobForm from './components/NewJobForm';
 import StudentApplications from './components/StudentApplications';
 import AllJobs from './components/AllJobs';
+import CodingQuestions from './components/CodingQuestions';
+import InterviewQuestions from './components/InterviewQuestions';
+import Admin from './pages/Admin';
+import AdminRightSide from './components/AdminRightSide';
+import AllStudents from './components/AllStudents';
+import AllOfficers from './components/AllOfficers';
+import NewCodingQue from './components/NewCodingQue';
+import NewInterviewQue from './components/NewInterviewQue';
 
 function App() {
 
@@ -31,7 +39,8 @@ function App() {
           <Route path='profile' element={<StudentUpdateForm/>}/>
           <Route path='applied-jobs' element={<AppliedJobs/>}/>
           <Route path='jobs' element={<Jobs/>}/>
-          
+          <Route path='coding-questions' element={<CodingQuestions/>}/>
+          <Route path='interview-questions' element={<InterviewQuestions/>}/>
         </Route>
 
         <Route path='/login/placement-officer' element={<OfficerProfile/>}>
@@ -40,6 +49,14 @@ function App() {
           <Route path='create-jobs' element={<NewJobForm/>}/>
           <Route path='applications' element={<StudentApplications/>}/>
           <Route path='jobs' element={<AllJobs/>}/>
+        </Route>
+
+        <Route path='/login/admin' element={<Admin/>}>
+          <Route index element={<AdminRightSide/>}/>
+          <Route path='students' element={<AllStudents/>}/>
+          <Route path='placement-officers' element={<AllOfficers/>}/>
+          <Route path='create-coding-questions' element={<NewCodingQue/>}/>
+          <Route path='create-interview-questions' element={<NewInterviewQue/>}/>
         </Route>
 
       </Routes>

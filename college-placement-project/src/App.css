@@ -65,9 +65,9 @@
 
 }
 
-.job-container{
+/* .job-container{
     background-color: #e2eafc;
-}
+} */
 
 .job-container span{
     font-size : 12px;
@@ -92,10 +92,60 @@
     background-color: #1e293b;
     padding : 6px 10px;
     border-radius : 8px;
+    border : 1px solid #1e293b;
 }
 
 .show-applications:hover{
     background-color: transparent;
     color : #1e293b;
     border : 1px solid #1e293b;
+}
+
+.job-span{
+    font-size : 12px;
+    background-color: #9481ff46;
+    padding : 4px 4px;
+    border-radius : 4px;
+}
+
+.accept-btn{
+    font-size : 14px;
+    font-weight : 200;
+    background-color: #28a745;
+    padding : 4px 6px;
+    border-radius : 6px;
+    color : white;
+    border : 1px solid transparent;
+}
+
+.accept-btn:hover{
+    background-color: transparent;
+    border : 1px solid #28a745;
+    color : black;
+}
+
+.accept-btn:disabled, .reject-btn:disabled{
+    cursor: not-allowed;
+}
+
+.reject-btn{
+    font-size : 14px;
+    font-weight : 200;
+    background-color: #c6131b;
+    padding : 4px 6px;
+    border-radius : 6px;
+    color : white;
+    border : 1px solid transparent;
+}
+
+.reject-btn:hover{
+    background-color: transparent;
+    border : 1px solid #c6131b;
+    color : black;
+}
+
+.question-select{
+    border : 1px solid gray;
+    padding : 6px 6px;
+    border-radius : 4px;
 }

@@ -4,13 +4,15 @@ import '../CSS/register.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from "react-toastify";
 import registerImg from '../images/register img.jpg';
+import { motion } from "framer-motion";
 
 export default function Register() {
 
     const [form, setForm] = useState({
-        first: "", middle: "", last: "", email: "", phone: "", password: '', confirm: "", role: "",
+        firstName: "", middleName: "", lastName: "", email: "", phone: "", password: '', confirm: "", role: "",
         class: "", year: "", backlog: "", cgpa: '', urn: "", clgid: "", department:""
     });
+    const [file, setFile] = useState(null);
 
     const navigate = useNavigate();
 
@@ -18,18 +20,46 @@ export default function Register() {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
+    const handleFileChange = (e) => {
+        setFile(e.target.files[0]);
+    };
+
     const handlesubmit = async (e) => {
         e.preventDefault();
+        // if (form.password !== form.confirm) {
+        //     return toast.error("Passwords do not match");
+        // }
         try {
-            const res = await axios.post("http://localhost:5000/placement/register", form);
-            toast.success(res.data.message || "Regsiter Successfully.");
+            const formData = new FormData();
+
+            // append all fields
+            for (let key in form) {
+                formData.append(key, form[key]);
+            }
+
+            // append file
+            if (file) {
+                formData.append("resume", file);
+            }
+
+            const res = await axios.post(
+                "http://localhost:5000/placement/register",
+                formData,
+                {
+                    headers: {
+                        "Content-Type": "multipart/form-data"
+                    }
+                }
+            );
+
+            toast.success(res.data.message || "Register Successfully");
+
             setTimeout(() => {
                 navigate('/login');
             }, 2000);
 
-        }
-        catch (err) {
-            toast.error(err.response.data.message);
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Something wrong");
         }
 
 
@@ -37,6 +67,11 @@ export default function Register() {
 
     return (
         <div className='container mt-10 register-div'>
+            <motion.div
+                              initial={{ opacity: 0, y: -50 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.5 }}
+                          >
             <ToastContainer />
             <div className='container-fluid flex gap-10'>
 
@@ -78,7 +113,7 @@ export default function Register() {
                             </div>
                             <div className=''>
                                 <label>Confirm Password</label>
-                                <input type='password' name='confirm password' placeholder='Enter password' className='password' onChange={handleChange} />
+                                <input type='password' name='confirm' placeholder='Enter password' className='password' onChange={handleChange} />
                             </div>
                         </div>
 
@@ -103,7 +138,7 @@ export default function Register() {
                                     </div>
                                 </div>
 
-                        {form.role === "student" && (
+                        {form.role === "Student" && (
                             <div className='about-role'>
                                 
                                 <div className='flex mt-3 justify-between gap-5 input-field'>
@@ -144,7 +179,8 @@ export default function Register() {
                                     <div className='flex flex-row gap-1 w-86 items-center resume-input'>
                                         <label >Upload Resume</label>
                                         <label for='resume' class="custom-file-btn w-full ">No file chosen</label>
-                                        <input type="file" id="resume" hidden />
+                                        <input type="file" id="resume" hidden accept="application/pdf"
+                                        onChange={handleFileChange}/>
                                     </div>
                                     <div className='flex flex-row gap-3 items-center urn-input'>
                                         <label>URN No</label>
@@ -154,7 +190,7 @@ export default function Register() {
 
                             </div>
                         )}
-                        {form.role === "placement officer" && (
+                        {form.role === "Placement Officer" && (
                             <div className='mt-4 flex flex-col'>
                                 <label>Enter College ID  </label>
                                 <input className='phone' name='clgid' type='number' placeholder='Enter College Id ' onChange={handleChange} />
@@ -171,6 +207,7 @@ export default function Register() {
                     <img src={registerImg} />
                 </div>
             </div>
+            </motion.div>
         </div>
     )
 }

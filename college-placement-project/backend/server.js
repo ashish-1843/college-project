@@ -18,6 +18,15 @@ const deletejob = require('./routes/deletejob');
 const applications = require('./routes/applyForJob');
 const findjobs = require('./routes/findAppliedJobs');
 const getjobdatabyid = require('./routes/getJobDataById');
+const updateApp = require('./routes/updateAPP');
+const newCodingQuestion = require('./routes/newCodingQue');
+const newInterviewQue = require('./routes/newInterviewQue');
+const getCodingQue = require('./routes/getCodingQue');
+const getInterviewQue = require('./routes/getInterviewQue');
+const students = require('./routes/getAllStudents');
+const deleteStu = require('./routes/deleteStudent');
+const officers = require('./routes/getAllOfficers');
+
 
 app.use("/placement", registerRoute);
 app.use("/placement", loginRoute);
@@ -29,6 +38,17 @@ app.use('/placement', deletejob);
 app.use('/placement', applications);
 app.use('/placement', findjobs);
 app.use('/placement', getjobdatabyid);
+app.use('/placement', updateApp);
+app.use('/placement', newCodingQuestion);
+app.use('/placement', newInterviewQue);
+app.use('/placement', getCodingQue);
+app.use('/placement', getInterviewQue);
+app.use('/placement', students);
+app.use('/placement', deleteStu);
+app.use('/placement', officers);
+
+
+app.use("/uploads", express.static("uploads"));
 
 mongoose.connect(process.env.MONGO_URL)
     .then(() => {

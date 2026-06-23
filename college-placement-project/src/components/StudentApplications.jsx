@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import SearchBar from './SearchBar';
 import StudentList from './StudentList';
+import { motion } from "framer-motion";
 
 export default function StudentApplications() {
 
@@ -23,8 +24,12 @@ export default function StudentApplications() {
 
   return (
 
-    <div className='mt-4 ml-80 w-full'>
-
+    <div className='mt-2 ml-80 p-3 w-full'>
+       <motion.div
+                                  initial={{ opacity: 0, y: -50 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ duration: 0.5 }}
+                                >
     {selectedJob ? (
       <StudentList job={selectedJob} goBack={() => setSelectedJob(null)} />
     ) : (
@@ -46,7 +51,7 @@ export default function StudentApplications() {
         </div>
       </>
     )}
-
+</motion.div>
   </div>
   )
 }
@@ -54,10 +59,15 @@ export default function StudentApplications() {
 export function ApplicationCard({ job, onView }) {
 
   return (
-    <div className='h-[200px] w-[350px] p-2 bg-[#edf2fb] rounded shadow-sm'>
+    <div className='w-[350px] p-2 bg-[#edf2fb] rounded shadow-sm job-container'>
+     
       <div className='flex flex-col justify-between'>
+        <div className='flex gap-2 items-center'>
         <h2>{job.companyName}</h2>
-        <hr></hr>
+        <span className='job-span'>{job.jobLevel}</span><span className='job-span'>{job.jobLocation}</span>
+        
+        </div>
+        <p className='font-semibold'>{job.jobRole}</p><hr></hr>
         <p>{job.jobDescription}</p>
       </div>
 

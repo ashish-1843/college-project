@@ -7,7 +7,7 @@
 
 .new-job input {
     padding : 5px;
-    border-radius : 10px;
+    border-radius : 6px;
     margin-top: 5px;
     width: 60%;
     box-shadow: 0 0 5px -3px black;
@@ -32,7 +32,7 @@ textarea{
     margin-top : 3px;
     padding : 5px;
     border : 1.5px solid #080959;
-    border-radius : 10px;
+    border-radius : 6px;
 }
 .new-job input:focus, textarea:focus {
     outline: none;
@@ -50,7 +50,7 @@ h2 {
     border : 2px solid #080959;
     padding : 10px 8px;
     width : 80%;
-    border-radius : 10px;
+    border-radius : 8px;
     font-weight : 600;
     font-size : 16px;
     letter-spacing: 1.5px;

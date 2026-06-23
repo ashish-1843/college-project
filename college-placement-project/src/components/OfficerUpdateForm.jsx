@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import '../CSS/studentUpdate.css';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from 'axios';
+import { motion } from "framer-motion";
 
 export default function OfficerUpdateForm() {
     const [isEditing, setIsEditing] = useState(false);
@@ -36,7 +37,7 @@ export default function OfficerUpdateForm() {
         try {
             await axios.put(`http://localhost:5000/placement/update/${updateUser._id}`, updateUser);
             toast.success("Update Successfully!");
-            setIsEditing(false);
+        
 
         }
         catch (err) {
@@ -47,6 +48,11 @@ export default function OfficerUpdateForm() {
 
     return (
         <>
+        <motion.div
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                          >
             <ToastContainer />
             <form className='mt-18 ml-120 shadow-lg edit-form' method="POST" autoComplete='off' onSubmit={handleSubmit} >
                 <h1>Your Profile</h1>
@@ -110,7 +116,7 @@ export default function OfficerUpdateForm() {
                 )}
             </form>
 
-
+</motion.div>
         </>
     )
 }

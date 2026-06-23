@@ -3,7 +3,7 @@ import { Navbar, ToastContainer, Offcanvas } from 'react-bootstrap';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-
+import { motion } from "framer-motion";
 
 export default function ProfileLeftSide() {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ export default function ProfileLeftSide() {
 
   const navtoHome = () => {
     toast.success("Log out successfully")
+    // localStorage.clear("placementofficer");
     setTimeout(() => {
       navigate('/');
     }, 1000);
@@ -38,7 +39,7 @@ export default function ProfileLeftSide() {
     <>
       <ToastContainer />
       <div className='h-[100vh] fixed'>
-
+       
         <Navbar bg='transperent' variant='dark' expand='lg' className='p-0 navbar' >
           <div className="flex items-center">
             <Navbar.Toggle aria-controls='offcanvasNavbar' />
@@ -78,11 +79,12 @@ export default function ProfileLeftSide() {
                 }}>Log out <i class="fa-solid fa-arrow-right-from-bracket"></i></button>
               </div>
 
-
+                
             </Offcanvas.Body>
           </Navbar.Offcanvas>
 
         </Navbar>
+       
       </div>
     </>
   )

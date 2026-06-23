@@ -3,10 +3,13 @@ import React, { useEffect, useState } from 'react';
 import '../CSS/alljobs.css';
 import { toast, ToastContainer } from 'react-toastify';
 import Swal from "sweetalert2";
+import SearchBar from './SearchBar';
+import { motion } from "framer-motion";
 
 export default function AllJobs() {
 
   const [jobData, setJobData] = useState(JSON.parse(localStorage.getItem("jobs")) || []);
+  const [search, setSearch] = useState("");
 
   const fetchData = async () => {
     try {
@@ -18,21 +21,42 @@ export default function AllJobs() {
     }
   }
 
+  const filteredJobs = jobData.filter((job) =>
+    job.companyName?.toLowerCase().includes(search.toLowerCase()) ||
+    job.jobRole?.toLowerCase().includes(search.toLowerCase()) ||
+    job.jobLocation?.toLowerCase().includes(search.toLowerCase())
+  );
+
   useEffect(() => {
     fetchData();
   }, []);
 
   return (
-    <div className='ml-80 mt-10 mb-10 flex flex-wrap gap-5'>
-      {jobData?.length > 0 ? (
-        jobData.map((job) => {
-          return (
-            <JobCard job={job} fetchData={fetchData} setJobData={setJobData} />
-          )
-        })
+
+    <div className='ml-80 mt-2 p-4'>
+      <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+      <div className='w-full'>
+        <SearchBar search={search} setSearch={setSearch} />
+      </div>
+      <div className='flex flex-wrap gap-5'>
+      {filteredJobs?.length > 0 ? (
+        filteredJobs.map((job) => (
+          <JobCard
+            key={job._id}
+            job={job}
+            fetchData={fetchData}
+            setJobData={setJobData}
+          />
+        ))
       ) : (
         <p>No jobs found</p>
       )}
+      </div>
+      </motion.div>
     </div>
   );
 }
@@ -78,7 +102,7 @@ export function JobCard({ job, fetchData, setJobData }) {
 
 
   return (
-    <div className='bg-[#edf2fb] w-80 p-4 shadow-lg rounded flex flex-col justify-between'>
+    <div className='job-container w-80 p-4 shadow-lg rounded flex flex-col justify-between'>
       <ToastContainer />
       <div className='flex gap-2 items-center'>
         <h3 className='text-[8px] font-semibold'> {job.companyName}</h3><span className='tag'>{job.createdDate.split("T")[0]}</span>
@@ -114,7 +138,7 @@ export function JobCard({ job, fetchData, setJobData }) {
             onClick={() => deletejob(job._id)}
           >Delete</button>
         </div>
-        
+
       </div>
 
     </div>

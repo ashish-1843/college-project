@@ -52,6 +52,12 @@ const studentSchema = new mongoose.Schema({
     urn: {
         type: Number,
         required: true
+    },
+    resume:{
+        type:String,
+        file: Buffer,
+        contentType : String,
+        required : true
     }
 });
 

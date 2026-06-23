@@ -1,6 +1,7 @@
 const express = require('express');
 const Student = require('../models/Student');
 const Officer = require('../models/Officer');
+const Admin = require('../models/Admin');
 const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -13,11 +14,16 @@ router.post('/login', async (req, res) => {
   }
 
   let user = await Student.findOne({ email });
-  let role = 'student';
+  let role = 'Student';
 
   if (!user) {
     user = await Officer.findOne({email});
-    role = 'officer';
+    role = 'Placement Officer';
+  }
+
+  if(!user){
+    user = await Admin.findOne({email});
+    role = 'Admin';
   }
 
    if (!user) {

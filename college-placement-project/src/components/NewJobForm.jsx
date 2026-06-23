@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../CSS/newjob.css';
 import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
+import { motion } from "framer-motion";
 
 export default function NewJobForm() {
 
@@ -59,8 +60,12 @@ export default function NewJobForm() {
   return (
     <>
       <ToastContainer />
-      <div className=' p-4 w-[70%] mt-5 ml-95 shadow-lg rounded new-job-container'>
-
+      <div className=' p-4 w-[70%] mt-5 ml-85 shadow-lg rounded new-job-container'>
+        <motion.div
+              initial={{ opacity: 0, y: -50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
         <form method='POST' className='new-job' onSubmit={handleSubmit} autoComplete='off'>
           <h2>Create Job Opportunity.</h2>
           <hr></hr>
@@ -71,11 +76,11 @@ export default function NewJobForm() {
 
           <div className='flex mt-10 items-center'>
             <div className='flex gap-2 items-center w-screen'>
-              <label htmlFor='jobRole'>Job Role</label>
+              <label htmlFor='jobRole'>Role</label>
               <input type='text' name='jobRole' placeholder='eg. softwear developer' onChange={handleChange} value={jobData.jobRole} />
             </div>
             <div className='flex gap-2 items-center w-screen'>
-              <label htmlFor='level'>Job Level</label>
+              <label htmlFor='level'>Level</label>
               <input type='text' name='jobLevel' placeholder='eg. senior, junior' onChange={handleChange} value={jobData.jobLevel} />
             </div>
           </div>
@@ -86,7 +91,7 @@ export default function NewJobForm() {
               <input type='text' name='jobLocation' placeholder='eg. Nashik' onChange={handleChange} value={jobData.jobLocation} />
             </div>
             <div className='flex gap-2 items-center w-screen'>
-              <label htmlFor='jobType'>Job Type</label>
+              <label htmlFor='jobType'>Type</label>
               <select name='jobType' onChange={handleChange} value={jobData.jobType}>
                 <option value='' disabled selected hidden >Choose type</option>
                 <option value='full-time'>Full-time</option>
@@ -96,7 +101,7 @@ export default function NewJobForm() {
               </select>
             </div>
             <div className='flex gap-2 items-center w-screen'>
-              <label htmlFor='package'>Job Package</label>
+              <label htmlFor='package'>Package</label>
               <input type='text' name='package' placeholder='eg. 200000' onChange={handleChange} value={jobData.package} />
             </div>
           </div>
@@ -121,6 +126,7 @@ export default function NewJobForm() {
             <button type='submit' className='create-btn'>Create <i class="fa-solid fa-pen"></i></button>
           </div>
         </form>
+        </motion.div>
       </div>
     </>
   );

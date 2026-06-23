@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import loginImg from '../images/login img.jpg';
+import { motion } from "framer-motion";
 
 export default function Login() {
 
@@ -18,8 +19,10 @@ export default function Login() {
     e.preventDefault();
 
     try {
+    
       const res = await axios.post("http://localhost:5000/placement/login", form);
-      if (res.data.student.role == "student") {
+      console.log(res);
+      if (res.data.student.role == "Student") {
         localStorage.setItem("student", JSON.stringify(res.data.student));
         toast.success(res.data.message);
         setTimeout(() => {
@@ -27,10 +30,18 @@ export default function Login() {
         }, 1000);
       }
       else if (res.data.student.role == "placement officer") {
+        
         localStorage.setItem("placementofficer", JSON.stringify(res.data.student));
         toast.success(res.data.message);
         setTimeout(() => {
           navigate('/login/placement-officer');
+        }, 1000);
+      }
+      else if(res.data.student.role == "Admin"){
+        localStorage.setItem("Admin", JSON.stringify(res.data.student));
+        toast.success(res.data.message);
+        setTimeout(() => {
+          navigate('/login/admin');
         }, 1000);
       }
       console.log(res.data);
@@ -45,6 +56,11 @@ export default function Login() {
 
   return (
     <div className='container w-full login'>
+      <motion.div
+                              initial={{ opacity: 0, y: -50 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.5 }}
+                          >
       <ToastContainer />
       <div className='container-fluid flex gap-5 login-container justify-evenly'>
         <div className='img-div'>
@@ -70,7 +86,7 @@ export default function Login() {
 
 
       </div>
-
+    </motion.div>
     </div>
   )
 }

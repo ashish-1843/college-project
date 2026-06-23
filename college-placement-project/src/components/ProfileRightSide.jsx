@@ -1,11 +1,13 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
+import { motion } from "framer-motion";
 
 export default function ProfileRightSide() {
   const [data, setData] = useState([]);
   const [jobData, setJobData] = useState([]);
+  const [applied, setApplied] = useState([]);
 
   const navigate = useNavigate();
 
@@ -13,6 +15,14 @@ export default function ProfileRightSide() {
     navigate('/');
     toast.success("Welcome to home page.")
   }
+
+  const jobAccept = applied.filter(job => job.status === "Accepted").length;
+
+   const ApplyJob = async (jobId, studentId) => {
+    const res = await axios.post('http://localhost:5000/placement/student/jobs', { jobId, studentId });
+    toast.success(res.data.message);
+  }
+
   useEffect(() => {
 
     const fetchStudent = async () => {
@@ -21,18 +31,27 @@ export default function ProfileRightSide() {
 
         const res = await axios.get(`http://localhost:5000/placement/user/${student.id}`);
         const job = await axios.get('http://localhost:5000/placement/placement-officer/jobs');
+        const appliedLen = await axios.get(`http://localhost:5000/placement/applied-jobs/${student.id}`);
+        setApplied(appliedLen.data.applications);
         setJobData(job.data.data);
-        console.log(jobData);
         setData(res.data);
       } catch (err) {
         console.log(err);
       }
     }
     fetchStudent();
-
+    
   }, [])
   return (
-    <div className='dashboard-profile ml-95'>
+    
+     
+    <div className='dashboard-profile ml-90 mt-1'>
+      <ToastContainer/>
+      <motion.div
+                initial={{ opacity: 0, y: -50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+            >
       <div className='m-2 p-1 bg-[white] rounded flex justify-between items-center shadow-sm'>
         <div>
           <p className='text-xl font-semibold '>Welcome back <b className='text-2xl'>{data.firstName}</b> ({data.class})</p>
@@ -49,10 +68,10 @@ export default function ProfileRightSide() {
 
       <div className='flex p-4 gap-4'>
         <div className='applied-job p-2 font-semibold shadow-sm rounded'>
-          Total Applied Jobs : 10
+          Total Applied Jobs : {applied.length}
         </div>
         <div className='accepted p-2 font-semibold shadow-sm rounded'>
-          Total Accepted Jobs : 2
+          Total Accepted Jobs : {jobAccept}
         </div>
       </div>
 
@@ -73,7 +92,10 @@ export default function ProfileRightSide() {
                     </p>
                   </div>
                   <div className='flex flex-col justify-end'>
-                    <button className='apply-btn'>Apply Now</button>
+                    <button className='apply-btn'
+                    onClick={() =>{console.log('clicked')
+                      ApplyJob(jobData[0]?._id, data._id)
+                    }}>Apply Now</button>
                   </div>
                 </div>
               </div>
@@ -92,7 +114,11 @@ export default function ProfileRightSide() {
                     </p>
                   </div>
                   <div className='flex flex-col justify-end'>
-                    <button className='apply-btn'>Apply Now</button>
+                    <button className='apply-btn'
+                    onClick={() =>{console.log('clicked')
+                      ApplyJob(jobData[0]?._id, data._id)
+                    }}
+                    >Apply Now</button>
                   </div>
                 </div>
               </div>
@@ -108,7 +134,11 @@ export default function ProfileRightSide() {
                     </p>
                   </div>
                   <div className='flex flex-col justify-end'>
-                    <button className='apply-btn'>Apply Now</button>
+                    <button className='apply-btn'
+                    onClick={() =>{console.log('clicked')
+                      ApplyJob(jobData[0]?._id, data._id)
+                    }}
+                    >Apply Now</button>
                   </div>
                 </div>
 
@@ -121,6 +151,8 @@ export default function ProfileRightSide() {
         }
 
             </div>
+             </motion.div>
       </div>
+     
       )
 }

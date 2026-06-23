@@ -3,10 +3,18 @@ import Navbar from './Navbar'
 import '../App.css'
 import Footer from './Footer'  
 import image from '../images/home-image.jpg';
+import { ToastContainer } from 'react-toastify';
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
     <div>
+        <motion.div
+              initial={{ opacity: 0, y: -50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+        <ToastContainer/>
         <div className=''>
             <Navbar/>
         </div>
@@ -20,6 +28,7 @@ export default function Home() {
         </div>
 
         <Footer/>
+        </motion.div>
     </div>
 
 
